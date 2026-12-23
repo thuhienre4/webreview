@@ -1,0 +1,122 @@
+/*
+ * Hiệu ứng điện ảnh cho Review Hubs:
+ *  1. Mở màn: tiêu đề/đoạn mở đầu hiện dần từ mờ sang rõ, lần lượt từng dòng.
+ *  2. Cuộn trang: khối nội dung trượt lên và rõ dần khi vào khung hình (cinematic.js).
+ *  3. Ảnh nền hero trôi chậm theo cuộn (parallax) và vệt sáng theo con trỏ.
+ *  4. Thẻ nổi lên, có vệt sáng lướt qua khi rê chuột.
+ * Người dùng bật "giảm chuyển động" trong hệ điều hành sẽ không thấy hiệu ứng nào.
+ */
+:root {
+  --cine-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* ---------- 1. Mở màn ---------- */
+@keyframes cineRise {
+  from { opacity: 0; transform: translateY(26px) scale(.985); filter: blur(10px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+:where(.hero-copy, .finder-inner, .product-hero-copy, .coupon-hero, .legal-article, .top-coupons > .container) > * {
+  animation: cineRise .9s var(--cine-ease) both;
+}
+:where(.hero-copy, .finder-inner, .product-hero-copy, .coupon-hero, .legal-article, .top-coupons > .container) > :nth-child(1) { animation-delay: .05s; }
+:where(.hero-copy, .finder-inner, .product-hero-copy, .coupon-hero, .legal-article, .top-coupons > .container) > :nth-child(2) { animation-delay: .16s; }
+:where(.hero-copy, .finder-inner, .product-hero-copy, .coupon-hero, .legal-article, .top-coupons > .container) > :nth-child(3) { animation-delay: .27s; }
+:where(.hero-copy, .finder-inner, .product-hero-copy, .coupon-hero, .legal-article, .top-coupons > .container) > :nth-child(4) { animation-delay: .38s; }
+:where(.hero-copy, .finder-inner, .product-hero-copy, .coupon-hero, .legal-article, .top-coupons > .container) > :nth-child(n+5) { animation-delay: .48s; }
+
+/* Dòng chữ màu gradient trong tiêu đề: ánh sáng lướt qua một lần sau khi hiện */
+@keyframes cineSheen {
+  from { background-position: 120% 0; }
+  to   { background-position: -20% 0; }
+}
+.hero-copy h1 .gradient-text {
+  background-size: 220% 100%;
+  animation: cineSheen 2.4s .9s var(--cine-ease) both;
+}
+
+/* ---------- 2. Hiện khi cuộn (chỉ khi JS chạy được) ---------- */
+.cine-js .cine-reveal {
+  opacity: 0;
+  transform: translateY(42px) scale(.98);
+  filter: blur(6px);
+  transition: opacity .9s var(--cine-ease), transform 1s var(--cine-ease), filter .9s var(--cine-ease);
+  transition-delay: calc(var(--cine-i, 0) * 70ms);
+}
+.cine-js .cine-reveal.cine-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ---------- 3. Parallax ảnh nền + vệt sáng theo chuột ---------- */
+.hero-section::before {
+  translate: 0 calc(var(--cine-scroll, 0) * 0.35px);
+  will-change: translate;
+}
+.hero-section { --spot-x: 50%; --spot-y: 30%; }
+.hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(520px circle at var(--spot-x) var(--spot-y), rgba(115, 116, 245, .13), transparent 62%);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.hero-section.cine-spot::after { opacity: 1; }
+
+/* ---------- 4. Thẻ: nổi lên + vệt sáng lướt qua ---------- */
+:where(.deal-card, .product-card, .story-card, .coupon-card, .trending-row, .brand-card-item, .plans-panel, .coupon-info) {
+  position: relative;
+  transition: transform .45s var(--cine-ease), box-shadow .45s var(--cine-ease);
+}
+:where(.deal-card, .product-card, .story-card, .coupon-card, .trending-row, .plans-panel)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%);
+  background-size: 250% 100%;
+  background-position: 150% 0;
+  opacity: 0;
+}
+@media (hover: hover) {
+  :where(.deal-card, .product-card, .story-card, .coupon-card, .trending-row, .plans-panel):hover {
+    transform: translateY(-6px);
+    box-shadow: 0 28px 60px -24px rgba(76, 70, 190, .35);
+  }
+  :where(.deal-card, .product-card, .story-card, .coupon-card, .trending-row, .plans-panel):hover::after {
+    opacity: 1;
+    background-position: -50% 0;
+    transition: background-position .9s var(--cine-ease), opacity .2s ease;
+  }
+}
+
+/* Nút chính: ánh sáng chạy qua khi rê chuột */
+:where(.shop-now, .explore, .search-box button) { position: relative; overflow: hidden; }
+:where(.shop-now, .explore, .search-box button)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+@media (hover: hover) {
+  :where(.shop-now, .explore, .search-box button):hover::before {
+    transform: translateX(120%);
+    transition: transform .8s var(--cine-ease);
+  }
+}
+
+/* ---------- Tôn trọng "giảm chuyển động" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :where(.hero-copy, .finder-inner, .product-hero-copy, .coupon-hero, .legal-article, .top-coupons > .container) > *,
+  .hero-copy h1 .gradient-text { animation: none !important; }
+  .cine-js .cine-reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+  .hero-section::before { translate: none !important; }
+  .hero-section::after { display: none; }
+  :where(.deal-card, .product-card, .story-card, .coupon-card, .trending-row, .plans-panel):hover { transform: none; }
+}
