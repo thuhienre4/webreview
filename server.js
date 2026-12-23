@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
 const dns = require('dns').promises;
 const net = require('net');
 
@@ -65,6 +66,13 @@ function send(res, status, body = '', type = 'text/plain; charset=utf-8', extra 
     'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
     ...extra,
   };
+  // Nén gzip cho HTML/CSS/JS/JSON/SVG: giảm khoảng 75% dung lượng tải.
+  const accepts = String(res.req?.headers['accept-encoding'] || '');
+  if (/\bgzip\b/.test(accepts) && /^(text\/|application\/(json|javascript|xml|manifest)|image\/svg)/.test(type) && Buffer.byteLength(body) > 1024) {
+    body = zlib.gzipSync(body, { level: 6 });
+    headers['Content-Encoding'] = 'gzip';
+    headers.Vary = 'Accept-Encoding';
+  }
   res.writeHead(status, headers);
   res.end(body);
 }
@@ -390,6 +398,7 @@ function clientIp(req) { return text(req.headers['x-forwarded-for'] || req.socke
 function serveStatic(req, res, pathname) {
   if (pathname === '/') pathname = '/index.html';
   if (pathname === '/admin') pathname = '/admin.html';
+  if (pathname === '/favicon.ico') pathname = '/favicon.svg';
   const decoded = decodeURIComponent(pathname);
   if (decoded.includes('\0') || decoded.startsWith('/seed/') || decoded.startsWith('/.data/') || /^\/(server\.js|package(?:-lock)?\.json|Procfile|\.env)/i.test(decoded)) return send(res, 404, 'Not found');
   const file = path.resolve(root, `.${decoded}`);
@@ -400,7 +409,10 @@ function serveStatic(req, res, pathname) {
   const isVersioned = isAsset && /[?&]v=[\w.-]+/i.test(req.url || '');
   const headers = {
     ETag: etag,
-    'Cache-Control': isVersioned ? 'public, max-age=31536000, immutable' : isAsset ? 'public, max-age=3600' : 'no-cache',
+    // Ảnh, logo ít khi đổi: giữ 30 ngày trong trình duyệt. CSS/JS không có ?v= vẫn 1 giờ.
+    'Cache-Control': isVersioned ? 'public, max-age=31536000, immutable'
+      : /\.(png|jpe?g|webp|svg|ico)$/i.test(file) ? 'public, max-age=2592000, stale-while-revalidate=86400'
+      : isAsset ? 'public, max-age=3600' : 'no-cache',
   };
   if (req.headers['if-none-match'] === etag) {
     res.writeHead(304, { ...headers, 'X-Content-Type-Options': 'nosniff' });

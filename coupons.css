@@ -460,7 +460,7 @@
   pointer-events: none;
   background:
     radial-gradient(circle at 52% 48%, rgba(115,116,245,.13), transparent 66%),
-    url("assets/illustrations/hot-deals-discount-tag.png") center / contain no-repeat;
+    url("assets/illustrations/hot-deals-discount-tag.webp") center / contain no-repeat;
   opacity: .3;
   filter: saturate(.9) drop-shadow(0 20px 38px rgba(94,101,205,.12));
 }
