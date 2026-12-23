@@ -8,7 +8,7 @@
     <title>Review Hubs</title>
     <meta
       name="description"
-      content="Review Hubs brings together verified deals, store reviews, and smart shopping picks."
+      content="Review Hubs brings together product information, store guides and current offers from the brands we feature."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="polish.css?v=17" />
     <link rel="stylesheet" href="harmony.css?v=27" />
     <link rel="stylesheet" href="coupon-tickets.css?v=18" />
-    <link rel="stylesheet" href="typography.css?v=1" />
+    <link rel="stylesheet" href="typography.css?v=3" />
   </head>
   <body id="top">
     <header class="site-header">
@@ -47,13 +47,12 @@
             </h1>
 
             <p class="lead">
-              Search verified promotions, explore top stores, and read updates from our blog &mdash;
-              refreshed often so you never miss a strong offer.
+              Compare tools, explore the stores we feature, and check current offers before you buy.
             </p>
 
             <p class="disclaimer">
               We are an independent deal finder. We may earn from qualifying purchases.
-              <a href="#">Read our disclosure</a>.
+              <a href="affiliate-disclosure.html">Read our disclosure</a>.
             </p>
 
             <div class="search-box" role="search" aria-label="Search Review Hubs">
@@ -149,7 +148,7 @@
         </div>
       </section>
 
-      <section class="hot-deals" id="deals">
+      <section class="hot-deals" id="deals" hidden>
         <div class="container deal-container">
           <div class="section-kicker">LIMITED WINDOWS</div>
           <h2 class="deal-title">Hot coupons &amp; standout deals</h2>
@@ -159,319 +158,12 @@
 
           <div class="deal-disclaimer">
             Promotions can change or expire at any time. Always confirm at checkout. We may earn a
-            commission when you use our links &mdash; <a href="#">see disclosure</a>.
+            commission when you use our links &mdash; <a href="affiliate-disclosure.html">see disclosure</a>.
           </div>
 
-          <div class="deal-grid">
-            <article class="deal-card">
-              <div class="deal-visual teal">
-                <div class="deal-logo"><img src="https://www.google.com/s2/favicons?sz=256&amp;domain=lovo.ai" alt="LOVO logo" /></div>
-                <div class="deal-tag"><span>25%</span><small>OFF</small></div>
-              </div>
-              <div class="deal-content">
-                <div class="deal-brandline">
-                  <span class="deal-brandname">LOVO</span>
-                  <span class="deal-status">★ Featured</span>
-                </div>
-                <span class="deal-favorite" aria-hidden="true">♡</span>
-                <span class="deal-watermark" aria-hidden="true">⌁</span>
-                <strong class="deal-big">25%</strong>
-                <div class="deal-offer">25% OFF CREATOR PLANS</div>
-              </div>
-              <div class="deal-actions"><div class="deal-code"><span>CODE</span><strong>LOVO25</strong><button type="button" data-copy-code="LOVO25" aria-label="Copy LOVO code">▣</button></div><a class="deal-cta" data-reveal-code="LOVO25" href="deal.html?brand=LOVO&amp;offer=25%25%20Off&amp;domain=lovo.ai"><span>Click to<br />Reveal code</span></a></div>
-            </article>
-
-            <article class="deal-card">
-              <div class="deal-visual teal dark">
-                <div class="deal-logo"><img src="https://www.google.com/s2/favicons?sz=256&amp;domain=lala.ai" alt="Lala AI logo" /></div>
-                <div class="deal-tag"><span>15%</span><small>OFF</small></div>
-              </div>
-              <div class="deal-content">
-                <div class="deal-brandline">
-                  <span class="deal-brandname">Lala AI</span>
-                  <span class="deal-status">⌛ Limited</span>
-                </div>
-                <span class="deal-favorite" aria-hidden="true">♡</span>
-                <span class="deal-watermark" aria-hidden="true">✣</span>
-                <strong class="deal-big">15%</strong>
-                <div class="deal-offer">15% OFF AI TOOLS</div>
-              </div>
-              <div class="deal-actions"><div class="deal-code"><span>CODE</span><strong>LALA15</strong><button type="button" data-copy-code="LALA15" aria-label="Copy Lala AI code">▣</button></div><a class="deal-cta" data-reveal-code="LALA15" href="deal.html?brand=Lala%20AI&amp;offer=15%25%20Off&amp;domain=lala.ai"><span>Click to<br />Reveal code</span></a></div>
-            </article>
-
-            <article class="deal-card">
-              <div class="deal-visual teal dark">
-                <div class="deal-logo"><img src="https://www.google.com/s2/favicons?sz=256&amp;domain=travelstart.com" alt="Travelstart logo" /></div>
-                <div class="deal-tag"><span>10%</span><small>OFF</small></div>
-              </div>
-              <div class="deal-content">
-                <div class="deal-brandline">
-                  <span class="deal-brandname">Travelstart</span>
-                  <span class="deal-status">♨ Trending</span>
-                </div>
-                <span class="deal-favorite" aria-hidden="true">♡</span>
-                <span class="deal-watermark" aria-hidden="true">✈</span>
-                <strong class="deal-big">10%</strong>
-                <div class="deal-offer">10% OFF FLIGHT DEALS</div>
-              </div>
-              <div class="deal-actions"><div class="deal-code"><span>CODE</span><strong>TRAVEL10</strong><button type="button" data-copy-code="TRAVEL10" aria-label="Copy Travelstart code">▣</button></div><a class="deal-cta" data-reveal-code="TRAVEL10" href="deal.html?brand=Travelstart&amp;offer=10%25%20Off&amp;domain=travelstart.com"><span>Click to<br />Reveal code</span></a></div>
-            </article>
-
-            <article class="deal-card">
-              <div class="deal-visual teal dark">
-                <div class="deal-logo"><img src="https://www.google.com/s2/favicons?sz=256&amp;domain=booking.com" alt="Booking.com logo" /></div>
-                <div class="deal-tag"><span>20%</span><small>OFF</small></div>
-              </div>
-              <div class="deal-content">
-                <div class="deal-brandline">
-                  <span class="deal-brandname">Booking.com</span>
-                  <span class="deal-status">♛ Popular</span>
-                </div>
-                <span class="deal-favorite" aria-hidden="true">♡</span>
-                <span class="deal-watermark" aria-hidden="true">▦</span>
-                <strong class="deal-big">20%</strong>
-                <div class="deal-offer">20% OFF SELECTED STAYS</div>
-              </div>
-              <div class="deal-actions"><div class="deal-code"><span>CODE</span><strong>BOOK20</strong><button type="button" data-copy-code="BOOK20" aria-label="Copy Booking.com code">▣</button></div><a class="deal-cta" data-reveal-code="BOOK20" href="deal.html?brand=Booking.com&amp;offer=20%25%20Off&amp;domain=booking.com"><span>Click to<br />Reveal code</span></a></div>
-            </article>
-
-            <article class="deal-card">
-              <div class="deal-visual teal dark">
-                <div class="deal-logo"><img src="https://www.google.com/s2/favicons?sz=256&amp;domain=fluentcrm.com" alt="FluentCRM logo" /></div>
-                <div class="deal-tag"><span>30%</span><small>OFF</small></div>
-              </div>
-              <div class="deal-content">
-                <div class="deal-brandline">
-                  <span class="deal-brandname">FluentCRM</span>
-                  <span class="deal-status">◆ Best Value</span>
-                </div>
-                <span class="deal-favorite" aria-hidden="true">♡</span>
-                <span class="deal-watermark" aria-hidden="true">⬡</span>
-                <strong class="deal-big">30%</strong>
-                <div class="deal-offer">30% OFF ANNUAL PLANS</div>
-              </div>
-              <div class="deal-actions"><div class="deal-code"><span>CODE</span><strong>CRM30</strong><button type="button" data-copy-code="CRM30" aria-label="Copy FluentCRM code">▣</button></div><a class="deal-cta" data-reveal-code="CRM30" href="deal.html?brand=FluentCRM&amp;offer=30%25%20Off&amp;domain=fluentcrm.com"><span>Click to<br />Reveal code</span></a></div>
-            </article>
-
-            <article class="deal-card">
-              <div class="deal-visual teal dark">
-                <div class="deal-logo"><img src="https://www.google.com/s2/favicons?sz=256&amp;domain=fluentbooking.com" alt="Fluent Booking logo" /></div>
-                <div class="deal-tag"><span>20%</span><small>OFF</small></div>
-              </div>
-              <div class="deal-content">
-                <div class="deal-brandline">
-                  <span class="deal-brandname">Fluent Booking</span>
-                  <span class="deal-status">◆ Popular</span>
-                </div>
-                <span class="deal-favorite" aria-hidden="true">♡</span>
-                <span class="deal-watermark" aria-hidden="true">▣</span>
-                <strong class="deal-big">20%</strong>
-                <div class="deal-offer">20% OFF BOOKING PLANS</div>
-              </div>
-              <div class="deal-actions"><div class="deal-code"><span>CODE</span><strong>BOOKING20</strong><button type="button" data-copy-code="BOOKING20" aria-label="Copy Fluent Booking code">▣</button></div><a class="deal-cta" data-reveal-code="BOOKING20" href="deal.html?brand=Fluent%20Booking&amp;offer=20%25%20Off&amp;domain=fluentbooking.com"><span>Click to<br />Reveal code</span></a></div>
-            </article>
-          </div>
-
+          <div class="deal-grid" data-verified-deals></div>
           <div class="deal-more-wrap">
             <a class="deal-more" href="coupons.html">Explore all coupons</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="reviews-section" id="blog">
-        <div class="container">
-          <div class="reviews-header">
-            <h2>Recent reviews</h2>
-            <div class="reviews-nav" aria-label="Review navigation">
-              <button type="button" aria-label="Previous review">&lsaquo;</button>
-              <button type="button" aria-label="Next review">&rsaquo;</button>
-            </div>
-          </div>
-
-          <div class="reviews-grid">
-            <article class="review-card">
-              <div class="review-top">
-                <div class="review-avatar"><img src="https://i.pravatar.cc/96?img=12" alt="Dennis Dease" /></div>
-                <div class="review-user">
-                  <h3>Dennis Dease</h3>
-                  <div class="stars" aria-label="5 out of 5 stars">
-                    <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
-                  </div>
-                </div>
-              </div>
-              <p>
-                My Yappy Paw experience was made great by their customer support team, specifically
-                my representative Jenny. My first order was shipped quickly and arrived safely.
-              </p>
-              <div class="review-brand">
-                <div class="review-brand-mark"><img src="https://www.google.com/s2/favicons?sz=128&amp;domain=yappypaw.com" alt="Yappy Paw" /></div>
-                <div>
-                  <div class="review-brand-name">Yappy Paw</div>
-                  <div class="review-domain">yappypaw.com</div>
-                </div>
-              </div>
-            </article>
-
-            <article class="review-card">
-              <div class="review-top">
-                <div class="review-avatar"><img src="https://i.pravatar.cc/96?img=47" alt="Lisa Morgan" /></div>
-                <div class="review-user">
-                  <h3>Lisa Morgan</h3>
-                  <div class="stars" aria-label="5 out of 5 stars">
-                    <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
-                  </div>
-                </div>
-              </div>
-              <p>
-                When I first contacted Rocket Doctor, I had questions and wanted to make sure I was
-                choosing a real doctor. Their team was happy to support me throughout the process.
-              </p>
-              <div class="review-brand">
-                <div class="review-brand-mark"><img src="https://www.google.com/s2/favicons?sz=128&amp;domain=rocketdoctor.ca" alt="Rocket Doctor" /></div>
-                <div>
-                  <div class="review-brand-name">Rocket Doctor</div>
-                  <div class="review-domain">rocketdoctor.ca</div>
-                </div>
-              </div>
-            </article>
-
-            <article class="review-card">
-              <div class="review-top">
-                <div class="review-avatar avatar-purple">心瑜</div>
-                <div class="review-user">
-                  <h3>鄭心瑜</h3>
-                  <div class="stars" aria-label="1 out of 5 stars">
-                    <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
-                  </div>
-                </div>
-              </div>
-              <p>
-                Hi Polène Support Team, This is my final inquiry regarding the replacement strap you
-                promised in your email. All required proofs, including the order details, were sent.
-              </p>
-              <div class="review-brand">
-                <div class="review-brand-mark"><img src="https://www.google.com/s2/favicons?sz=128&amp;domain=polene-paris.com" alt="Polène Paris" /></div>
-                <div>
-                  <div class="review-brand-name">Polène Paris</div>
-                  <div class="review-domain">www.polene-paris.com</div>
-                </div>
-              </div>
-            </article>
-
-            <article class="review-card">
-              <div class="review-top">
-                <div class="review-avatar"><img src="https://i.pravatar.cc/96?img=11" alt="Daniel Carter" /></div>
-                <div class="review-user">
-                  <h3>Daniel Carter</h3>
-                  <div class="stars" aria-label="5 out of 5 stars">
-                    <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
-                  </div>
-                </div>
-              </div>
-              <p>
-                Working with The Farmer's Dog was a real game changer. My dog loved the fresh food,
-                the portions came clearly labeled, and delivery was consistently on time.
-              </p>
-              <div class="review-brand">
-                <div class="review-brand-mark"><img src="https://www.google.com/s2/favicons?sz=128&amp;domain=thefarmersdog.com" alt="The Farmer's Dog" /></div>
-                <div>
-                  <div class="review-brand-name">The Farmer's Dog</div>
-                  <div class="review-domain">thefarmersdog.com</div>
-                </div>
-              </div>
-            </article>
-
-            <article class="review-card">
-              <div class="review-top">
-                <div class="review-avatar avatar-blue">A</div>
-                <div class="review-user">
-                  <h3>Archana Wani</h3>
-                  <div class="stars" aria-label="5 out of 5 stars">
-                    <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
-                  </div>
-                </div>
-              </div>
-              <p>
-                I recently purchased a blue sapphire ring and an opal necklace from Navratan, and I
-                absolutely loved both pieces and the designs they created for me...
-              </p>
-              <div class="review-brand">
-                <div class="review-brand-mark cream">N</div>
-                <div>
-                  <div class="review-brand-name">Navratan Gemstone</div>
-                  <div class="review-domain">navratan.com</div>
-                </div>
-              </div>
-            </article>
-
-            <article class="review-card">
-              <div class="review-top">
-                <div class="review-avatar avatar-gold">C</div>
-                <div class="review-user">
-                  <h3>Cathy</h3>
-                  <div class="stars" aria-label="5 out of 5 stars">
-                    <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
-                  </div>
-                </div>
-              </div>
-              <p>
-                I want my encounters with any online activity to not be marketed to any other company or
-                person. My business with anyone should be just for that reason and not...
-              </p>
-              <div class="review-brand">
-                <div class="review-brand-mark tan">Y</div>
-                <div>
-                  <div class="review-brand-name">Yogio</div>
-                  <div class="review-domain">yogio.net</div>
-                </div>
-              </div>
-            </article>
-
-            <article class="review-card">
-              <div class="review-top">
-                <div class="review-avatar avatar-orange">N</div>
-                <div class="review-user">
-                  <h3>Noah Chapman</h3>
-                  <div class="stars" aria-label="5 out of 5 stars">
-                    <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
-                  </div>
-                </div>
-              </div>
-              <p>
-                I chose to clear it to be my broker for my first time importing a vehicle as I had heard
-                good things. Sent in all of my documents and was told it would take about an hour...
-              </p>
-              <div class="review-brand">
-                <div class="review-brand-mark blue">C</div>
-                <div>
-                  <div class="review-brand-name">Clearit USA</div>
-                  <div class="review-domain">clearitusa.com</div>
-                </div>
-              </div>
-            </article>
-
-            <article class="review-card">
-              <div class="review-top">
-                <div class="review-avatar avatar-purple">M</div>
-                <div class="review-user">
-                  <h3>Miriama Masitabu</h3>
-                  <div class="stars" aria-label="5 out of 5 stars">
-                    <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
-                  </div>
-                </div>
-              </div>
-              <p>
-                This was an appalling experience from start to finish. My husband ordered a bouquet,
-                balloons, a vase, and a card for our 10-year wedding anniversary for me &mdash; a...
-              </p>
-              <div class="review-brand">
-                <div class="review-brand-mark coral">B</div>
-                <div>
-                  <div class="review-brand-name">Bloomex Australia</div>
-                  <div class="review-domain">bloomex.com.au</div>
-                </div>
-              </div>
-            </article>
           </div>
         </div>
       </section>
@@ -518,10 +210,10 @@
 
     <footer class="site-footer">
       <div class="container site-footer-grid">
-        <div class="site-footer-brand"><a href="index.html"><span>R</span><strong>Review Hubs</strong></a><p>Independent reviews, practical buying guides and verified savings from the brands in our local directory.</p><small>Independent insights &middot; Updated regularly</small></div>
+        <div class="site-footer-brand"><a href="index.html"><span>R</span><strong>Review Hubs</strong></a><p>Independent reviews, practical buying guides and current offers from the brands we feature.</p><small>Independent insights</small></div>
         <nav class="site-footer-column" aria-label="Platform links"><h2>Platform</h2><a href="products.html">Products</a><a href="coupons.html">Coupons</a><a href="blog.html">Review Blog</a></nav>
         <nav class="site-footer-column" aria-label="Company links"><h2>Company</h2><a href="index.html#about">About us</a><a href="mailto:hello@reviewhubs.local">Contact</a><a href="mailto:hello@reviewhubs.local">Feedback</a></nav>
-        <nav class="site-footer-column" aria-label="Legal links"><h2>Legal</h2><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Affiliate Disclosure</a></nav>
+        <nav class="site-footer-column" aria-label="Legal links"><h2>Legal</h2><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="affiliate-disclosure.html">Affiliate Disclosure</a><a href="cookie-policy.html">Cookie Policy</a></nav>
       </div>
       <div class="container site-footer-bottom"><span>&copy; 2026 Review Hubs. All rights reserved.</span><span>Made for clearer choices and smarter savings.</span></div>
     </footer>
@@ -529,15 +221,19 @@
     <div class="cookie-banner" role="region" aria-label="Cookie notice">
       <div class="container cookie-inner">
         <p>
-          We use cookies to improve your experience and analyze site traffic. See our
-          <a href="#">Cookie Policy</a> and <a href="#">Privacy Policy</a>. By continuing you agree to their use.
+          We don&rsquo;t use advertising or analytics cookies. We only save a few preferences in your browser.
+          Brands you visit through our links may set their own cookies. See our
+          <a href="cookie-policy.html">Cookie Policy</a> and <a href="privacy.html">Privacy Policy</a>.
         </p>
-        <button type="button">OK</button>
+        <div class="cookie-actions">
+          <button type="button" class="cookie-decline" data-cookie-choice="declined">Decline</button>
+          <button type="button" data-cookie-choice="accepted">Accept</button>
+        </div>
       </div>
     </div>
 
     <script src="local-data.js?v=1"></script>
-    <script src="script.js?v=6"></script>
-    <script src="seasonal.js?v=1" defer></script>
+    <script src="script.js?v=7"></script>
+    <script src="seasonal.js?v=2" defer></script>
 </body>
 </html>

@@ -74,3 +74,17 @@ body {
 :where(p, li, dt, dd) {
   line-height: var(--type-leading-body);
 }
+
+/* Thanh cookie 2 nút + nhãn xác minh trên trang hãng */
+.cookie-actions { display: flex; gap: 10px; flex: none; }
+.cookie-banner .cookie-actions button { min-width: 104px; }
+.cookie-banner .cookie-decline { background: transparent !important; color: #e2e8f0 !important; border: 1px solid rgba(226,232,240,.6) !important; box-shadow: none !important; }
+.cookie-banner .cookie-decline:hover { background: rgba(255,255,255,.08) !important; }
+.coupon-page [hidden] { display: none !important; }
+.plans-panel { padding: 28px; border: 1px solid #ccf0ea; border-radius: 22px; background: #fff; }
+.plans-panel h2 { margin: 0 0 10px; }
+.plans-panel p { color: #475569; line-height: 1.7; }
+.plans-panel .shop-now { display: inline-flex; width: auto; padding-inline: 28px; margin-top: 8px; }
+.coupon-card .coupon-meta { font-size: .9rem; color: #64748b; }
+.coupon-card .coupon-meta .verified { display: inline; color: #15803d; font-weight: 700; }
+.coupon-card .coupon-meta .unverified { color: #94a3b8; }

@@ -1,6 +1,6 @@
 /*
  * Hiệu ứng tự động theo dịp lễ (chạy theo ngày trên máy người xem):
- *   Giáng sinh   1/12 – 26/12   tuyết rơi + dây đèn nhấp nháy trên đầu trang
+ *   Giáng sinh   1/12 – 26/12   bông tuyết 6 cánh rơi, xoay nhẹ
  *   Năm mới      31/12 – 3/1    pháo giấy
  *   Tết Âm lịch  7 ngày trước → 7 ngày sau mùng 1   hoa đào, hoa mai rơi
  *   Valentine    7/2 – 14/2     trái tim bay lên
@@ -44,7 +44,7 @@
   }
 
   const SEASONS = {
-    christmas:   { label: 'Christmas',    icon: '❄️', kinds: ['snow'], lights: true },
+    christmas:   { label: 'Christmas',    icon: '❄️', kinds: ['snow'] },
     newyear:     { label: 'New Year',     icon: '🎉', kinds: ['confetti'] },
     tet:         { label: 'Lunar New Year', icon: '🌸', kinds: ['petalPink', 'petalGold'] },
     valentine:   { label: "Valentine's",  icon: '💗', kinds: ['heart'] },
@@ -66,15 +66,41 @@
     const up = kind === 'heart';
     const p = {
       kind, x: rnd(0, W), y: fromTop ? rnd(-H, 0) : rnd(0, H),
-      r: kind === 'snow' ? rnd(2.2, 4.8) : kind === 'emoji' ? rnd(16, 26) : kind === 'tag' ? rnd(14, 20) : rnd(6, 11),
-      vy: up ? -rnd(18, 40) : kind === 'snow' ? rnd(20, 55) : rnd(30, 70),
+      r: kind === 'snow' ? rnd(7, 16) : kind === 'emoji' ? rnd(16, 26) : kind === 'tag' ? rnd(14, 20) : rnd(6, 11),
+      vy: up ? -rnd(18, 40) : kind === 'snow' ? rnd(18, 42) : rnd(30, 70),
       vx: rnd(-12, 12), sway: rnd(0.6, 1.6), phase: rnd(0, 6.3), rot: rnd(0, 6.3), vr: rnd(-1.5, 1.5),
-      a: kind === 'snow' ? rnd(0.45, 0.9) : rnd(0.55, 0.95),
+      a: kind === 'snow' ? rnd(0.55, 0.95) : rnd(0.55, 0.95),
       c: CONFETTI[Math.floor(Math.random() * CONFETTI.length)],
       e: cfg.emoji ? cfg.emoji[Math.floor(Math.random() * cfg.emoji.length)] : '',
     };
     if (up && fromTop) p.y = H + rnd(0, H);
     return p;
+  }
+
+  // Bông tuyết 6 cánh: mỗi cánh có 2 cặp nhánh nhỏ, viền xanh nhạt để thấy rõ trên nền trắng.
+  function snowflake(p) {
+    const r = p.r;
+    ctx.rotate(p.rot * 0.4);
+    ctx.lineCap = 'round';
+    for (const [color, width] of [['rgba(99,110,230,.55)', Math.max(2.4, r * 0.24)], ['#ffffff', Math.max(1.1, r * 0.11)]]) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i;
+        const cos = Math.cos(a), sin = Math.sin(a);
+        const pt = (x, y) => [x * cos - y * sin, x * sin + y * cos];
+        let [x, y] = pt(0, 0); ctx.moveTo(x, y);
+        [x, y] = pt(r, 0); ctx.lineTo(x, y);
+        for (const [at, len] of [[0.45, 0.32], [0.72, 0.22]]) {
+          [x, y] = pt(r * at, 0); ctx.moveTo(x, y);
+          [x, y] = pt(r * (at + len * 0.7), r * len); ctx.lineTo(x, y);
+          [x, y] = pt(r * at, 0); ctx.moveTo(x, y);
+          [x, y] = pt(r * (at + len * 0.7), -r * len); ctx.lineTo(x, y);
+        }
+      }
+      ctx.stroke();
+    }
   }
 
   function petal(p, fill) {
@@ -94,11 +120,7 @@
     ctx.globalAlpha = p.a;
     ctx.translate(p.x, p.y);
     switch (p.kind) {
-      case 'snow':
-        ctx.fillStyle = '#d4e0ff';
-        ctx.shadowColor = 'rgba(90,96,210,.75)'; ctx.shadowBlur = 3;
-        ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI * 2); ctx.fill();
-        break;
+      case 'snow': snowflake(p); break;
       case 'confetti':
         ctx.rotate(p.rot); ctx.fillStyle = p.c;
         ctx.fillRect(-p.r * 0.5, -p.r * 0.22, p.r, p.r * 0.44);
@@ -155,7 +177,7 @@
     canvas.width = W * dpr; canvas.height = H * dpr;
     canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const want = Math.round(Math.min(70, Math.max(18, W / 22)) * (cfg.kinds[0] === 'emoji' ? 0.35 : 1));
+    const want = Math.round(Math.min(70, Math.max(18, W / 22)) * (cfg.kinds[0] === 'emoji' ? 0.35 : cfg.kinds[0] === 'snow' ? 0.7 : 1));
     while (parts.length < want) parts.push(spawn(true));
     parts.length = want;
   }

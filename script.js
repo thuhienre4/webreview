@@ -71,15 +71,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (event.key === 'Enter') submitHeroSearch();
   });
 
+  // Thanh cookie: Accept hoặc Decline, nhớ lựa chọn. Site không dùng cookie quảng cáo/phân tích,
+  // nên "declined" chỉ để sau này nếu thêm cookie tuỳ chọn thì không bật cho người đã từ chối.
   const cookieBanner = document.querySelector('.cookie-banner');
-  const cookieButton = cookieBanner?.querySelector('button');
   try {
-    cookieBanner?.toggleAttribute('hidden', localStorage.getItem('review-hubs-cookie-choice') === 'accepted');
+    const choice = localStorage.getItem('review-hubs-cookie-choice');
+    cookieBanner?.toggleAttribute('hidden', choice === 'accepted' || choice === 'declined');
   } catch { /* Storage can be disabled; keep the notice visible. */ }
-  cookieButton?.addEventListener('click', () => {
-    try { localStorage.setItem('review-hubs-cookie-choice', 'accepted'); } catch { /* non-blocking */ }
+  cookieBanner?.querySelectorAll('[data-cookie-choice]').forEach((button) => button.addEventListener('click', () => {
+    try { localStorage.setItem('review-hubs-cookie-choice', button.dataset.cookieChoice); } catch { /* non-blocking */ }
     cookieBanner.hidden = true;
-  });
+  }));
 
   const copyCouponCode = async (code) => {
     if (navigator.clipboard?.writeText) {
@@ -222,6 +224,38 @@ document.addEventListener('DOMContentLoaded', () => {
     track.style.animationDuration = `${Math.max(12, activeStores.length * 2.2)}s`;
   };
 
+  // Trang chủ chỉ hiện coupon đã được kiểm tra với hãng (admin nhập ngày "Verified with brand").
+  // Không có coupon nào đã kiểm tra thì giữ ẩn cả khu vực.
+  const renderVerifiedDeals = (offers) => {
+    const grid = document.querySelector('[data-verified-deals]');
+    if (!grid) return;
+    const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    const verified = offers
+      .filter((item) => /^\d{4}-\d{2}-\d{2}$/.test(item.verifiedAt || ''))
+      .sort((a, b) => Number(b.featured) - Number(a.featured) || Number(a.order || 0) - Number(b.order || 0))
+      .slice(0, 6);
+    if (!verified.length) return;
+    grid.innerHTML = verified.map((item) => {
+      const value = (item.discount || 'Deal').replace(/\s*off/i, '');
+      const isOff = /off/i.test(item.discount || '');
+      const logo = item.logo || `https://www.google.com/s2/favicons?sz=256&domain=${encodeURIComponent(item.domain || '')}`;
+      const checked = new Date(`${item.verifiedAt}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      return `<article class="deal-card">
+        <div class="deal-visual teal">
+          <div class="deal-logo"><img src="${esc(logo)}" alt="${esc(item.brand)} logo" loading="lazy" /></div>
+          <div class="deal-tag"><span>${esc(value)}</span><small>${isOff ? 'OFF' : 'DEAL'}</small></div>
+        </div>
+        <div class="deal-content">
+          <div class="deal-brandline"><span class="deal-brandname">${esc(item.brand)}</span><span class="deal-status">✓ Checked ${esc(checked)}</span></div>
+          <strong class="deal-big">${esc(value)}</strong>
+          <div class="deal-offer">${esc(item.title)}</div>
+        </div>
+        <div class="deal-actions"><a class="deal-cta" href="deal.html?id=${encodeURIComponent(item.id)}"><span>${item.hasCode ? 'Get<br />code' : 'Get<br />deal'}</span></a></div>
+      </article>`;
+    }).join('');
+    grid.closest('.hot-deals')?.removeAttribute('hidden');
+  };
+
   // Keep homepage stores and coupon links in sync with the admin-managed API.
   Promise.all([
     fetch('/api/stores', { signal: AbortSignal.timeout(8000) }).then((response) => response.ok ? response.json() : []),
@@ -229,6 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ])
     .then(([stores, offers]) => {
       renderFeaturedStores(stores, offers);
+      renderVerifiedDeals(offers);
       document.querySelectorAll('a[href^="deal.html?"]').forEach((link) => {
         const current = new URL(link.href, window.location.href);
         const brand = current.searchParams.get('brand') || '';

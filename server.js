@@ -181,6 +181,8 @@ function cleanOffer(payload, previous = {}) {
     link: safeUrl(payload.link ?? previous.link), category: text(payload.category ?? previous.category, 120) || 'Other',
     description: text(payload.description ?? payload.review ?? previous.description, 1200),
     expiry: text(payload.expiry ?? previous.expiry, 40), logo: text(payload.logo ?? previous.logo, 1000),
+    // Ngày đã kiểm tra mã với hãng (YYYY-MM-DD). Để trống = chưa xác minh, site không ghi "Verified".
+    verifiedAt: /^\d{4}-\d{2}-\d{2}$/.test(text(payload.verifiedAt ?? previous.verifiedAt, 10)) ? text(payload.verifiedAt ?? previous.verifiedAt, 10) : '',
     visible: payload.visible !== false, featured: payload.featured === true,
     order: Number.isFinite(Number(payload.order)) ? Number(payload.order) : Number(previous.order || 0),
     clicks: Number(previous.clicks || 0), reveals: Number(previous.reveals || 0),
