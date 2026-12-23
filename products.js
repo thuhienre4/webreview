@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let visible = 0;
     cards.forEach((card) => {
       const categoryMatch = category === 'all' || card.dataset.category.split(' ').includes(category);
-      const viewMatch = view !== 'popular' || Number(card.querySelector('.product-rating strong').textContent) >= 4.8;
+      const viewMatch = true;
       const searchMatch = !query || card.dataset.search.includes(query) || card.textContent.toLowerCase().includes(query);
       card.hidden = !(categoryMatch && viewMatch && searchMatch);
       if (!card.hidden) visible += 1;
@@ -80,14 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
   headerInput?.addEventListener('input', scheduleUpdate);
   input?.addEventListener('input', scheduleUpdate);
   sort?.addEventListener('change', () => {
-    const sorted = [...cards].sort((a, b) => {
-      if (sort.value === 'name') return a.querySelector('h2').textContent.localeCompare(b.querySelector('h2').textContent);
-      if (sort.value === 'reviews') {
-        const reviews = (card) => Number((card.querySelector('.product-rating small').textContent.match(/[\d,]+/)?.[0] || '0').replaceAll(',', ''));
-        return reviews(b) - reviews(a);
-      }
-      return Number(b.querySelector('.product-rating strong').textContent) - Number(a.querySelector('.product-rating strong').textContent);
-    });
+    const sorted = [...cards].sort((a, b) => a.querySelector('h2').textContent.localeCompare(b.querySelector('h2').textContent));
     sorted.forEach((card) => grid.append(card));
   });
   update();

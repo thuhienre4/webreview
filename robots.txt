@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /admin-blog.html
+Disallow: /api/
+Disallow: /go/
+
+Sitemap: https://webreview-production-ec74.up.railway.app/sitemap.xml
